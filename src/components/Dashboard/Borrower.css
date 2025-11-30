@@ -1,0 +1,197 @@
+:root {
+  --bg: #f3f0ff;
+  --bg-gradient: linear-gradient(135deg, #f8f7ff, #f0ecff, #fdf4ff);
+  
+  --card-bg: rgba(255, 255, 255, 0.85);
+  --glass: rgba(255, 255, 255, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.35);
+
+  --text: #2a1e4d;
+  --muted: #7d6ea5;
+
+  --primary: #7f56d9;           /* violet */
+  --primary-dark: #5b35c5;
+
+  --accent: #f43f8f;            /* pink */
+  --accent-dark: #d61f70;
+
+  --success: #10b981;           /* teal */
+  --warning: #f59e0b;
+  --danger: #ef4444;
+
+  --radius: 14px;
+  --shadow: 0 14px 40px rgba(80, 41, 159, 0.12);
+  --shadow-lg: 0 24px 60px rgba(80, 41, 159, 0.18);
+
+  --transition: 240ms cubic-bezier(.25,.9,.25,1);
+  --font-sans: "Inter", system-ui;
+}
+
+/* PAGE BASE */
+body {
+  background: var(--bg-gradient);
+  font-family: var(--font-sans);
+}
+
+/* MAIN CONTAINER */
+.dashboard-container {
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 22px;
+  background: var(--glass);
+  backdrop-filter: blur(16px);
+  border-radius: var(--radius);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-lg);
+}
+
+/* TITLES */
+.borrower-title {
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: var(--primary-dark);
+  margin-bottom: 16px;
+  background: linear-gradient(90deg, var(--primary-dark), var(--accent-dark));
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* SECTION TITLES */
+h3 {
+  font-weight: 800;
+  color: var(--text);
+  margin-top: 24px;
+}
+
+/* INPUTS */
+.input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(120, 20, 255, 0.15);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--text);
+  font-size: .95rem;
+  transition: border var(--transition), box-shadow var(--transition);
+}
+
+.input:focus {
+  border: 1px solid var(--primary);
+  box-shadow: 0 0 0 4px rgba(127, 86, 217, 0.18);
+  outline: none;
+}
+
+/* BUTTONS */
+.button {
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: white;
+  box-shadow: 0 8px 26px rgba(127, 86, 217, 0.25);
+  transition: var(--transition);
+}
+
+.button:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+
+.button:active {
+  transform: scale(0.97);
+}
+
+/* LOAN CARDS */
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin: 14px 0;
+  border: 1px solid rgba(255,255,255,0.4);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* CARD HEADERS */
+.card-header {
+  font-size: 1rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, var(--primary-dark), var(--accent-dark));
+  -webkit-background-clip: text;
+  color: transparent;
+  margin-bottom: 8px;
+}
+
+/* HISTORY LIST */
+.history-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 10px;
+}
+
+.history-list li {
+  background: rgba(255,255,255,0.85);
+  border: 1px solid rgba(255,255,255,0.4);
+  padding: 12px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  font-size: 0.9rem;
+  color: var(--text);
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+}
+
+.history-list li:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* RADIO BUTTONS */
+input[type="radio"] {
+  accent-color: var(--primary-dark);
+}
+
+/* TRANSACTION TAGS */
+.txn-section {
+  background: rgba(255,255,255,0.8);
+  border: 1px solid rgba(255,255,255,0.4);
+  padding: 12px;
+  border-radius: 12px;
+  margin-top: 10px;
+}
+
+.txn-item {
+  background: rgba(255,255,255,0.9);
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(127,86,217,0.12);
+}
+
+.txn-badge.credit {
+  background: rgba(16,185,129,0.18);
+  color: var(--success);
+}
+
+.txn-badge.debit {
+  background: rgba(244,63,94,0.18);
+  color: var(--danger);
+}
+
+/* EMPTY STATE */
+.empty {
+  padding: 16px;
+  text-align: center;
+  color: var(--muted);
+  background: rgba(255,255,255,0.5);
+  border: 1px dashed rgba(120,20,255,0.22);
+  border-radius: 12px;
+  margin-top: 10px;
+}

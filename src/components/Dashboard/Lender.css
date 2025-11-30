@@ -1,0 +1,128 @@
+/* -------------------------
+   MAIN CONTAINER
+-------------------------- */
+.lender-container {
+  padding: 25px;
+  max-width: 900px;
+  margin: auto;
+  font-family: "Poppins", sans-serif;
+}
+
+/* -------------------------
+   CREATE LOAN BOX
+-------------------------- */
+.create-loan-box {
+  background: linear-gradient(135deg, #4f8bfd, #6fb0ff);
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  margin-bottom: 30px;
+  color: white;
+}
+
+.create-loan-box h2 {
+  margin-bottom: 15px;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.create-loan-box input {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  font-size: 15px;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.create-loan-btn {
+  width: 100%;
+  margin-top: 12px;
+  padding: 14px;
+  font-size: 16px;
+  background: #ffffff;
+  color: #0066ff;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.create-loan-btn:hover {
+  background: #e7edff;
+}
+
+/* -------------------------
+   SECTION HEADERS
+-------------------------- */
+h2 {
+  margin-top: 35px;
+  margin-bottom: 15px;
+  font-size: 24px;
+  color: #003c8f;
+  font-weight: 600;
+}
+
+/* -------------------------
+   LOAN CARDS
+-------------------------- */
+.loan-card {
+  background: white;
+  border-radius: 12px;
+  margin: 15px 0;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  transition: 0.2s;
+}
+
+.loan-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.18);
+}
+
+.loan-header {
+  background: linear-gradient(135deg, #1c71ff, #3aa3ff);
+  color: white;
+  padding: 14px 18px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.loan-body {
+  padding: 18px;
+  font-size: 16px;
+}
+
+.loan-body p {
+  margin: 5px 0;
+}
+
+/* -------------------------
+   OFFER BUTTON
+-------------------------- */
+.offer-btn {
+  background: linear-gradient(135deg, #2ecc71, #45e98a);
+  padding: 10px 16px;
+  font-size: 15px;
+  color: white;
+  border: none;
+  cursor: pointer;
+  margin-top: 12px;
+  border-radius: 8px;
+  transition: 0.2s;
+}
+
+.offer-btn:hover {
+  background: linear-gradient(135deg, #25b863, #36d97b);
+}
+
+/* -------------------------
+   EMPTY TEXT
+-------------------------- */
+p {
+  color: #333;
+}
+
