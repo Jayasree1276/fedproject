@@ -1,17 +1,23 @@
 import { Navigate } from "react-router-dom";
 
 export default function ProtectedRoute({ children, allowedRoles }) {
-  const userJson = localStorage.getItem("user");
-  const user = userJson ? JSON.parse(userJson) : null;
+  const storedUser = localStorage.getItem("user");
 
-  // If no user, redirect to login
-  if (!user) return <Navigate to="/" replace />;
-
-  // If allowedRoles is passed and user role doesn't match, redirect
-  if (allowedRoles && !allowedRoles.includes(user.role)) {
-    return <Navigate to="/not-authorized" replace />;
+  if (!storedUser) {
+    return <Navigate to="/" />;  // send to login
   }
 
-  // Otherwise render the protected children
+  const user = JSON.parse(storedUser);
+
+  // user must have a role
+  if (!user.role) {
+    return <Navigate to="/not-authorized" />;
+  }
+
+  // check if role matches
+  if (!allowedRoles.includes(user.role)) {
+    return <Navigate to="/not-authorized" />;
+  }
+
   return children;
 }

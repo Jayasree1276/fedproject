@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { HashRouter, Routes, Route } from "react-router-dom";
 import { useState } from "react";
 
 import SignIn from "./components/Auth/SignIn";
@@ -15,9 +15,6 @@ import NotAuthorized from "./components/NotAuthorized";
 export default function App() {
   const [showSignUp, setShowSignUp] = useState(false);
 
-  // ============================================
-  // SHARED LOANS STATE
-  // ============================================
   const [loans, setLoans] = useState([
     {
       lenderName: "Lender1",
@@ -42,23 +39,21 @@ export default function App() {
     },
   ]);
 
-  // ============================================
-  // SHARED APPLICATIONS STATE (IMPORTANT)
-  // ============================================
   const [applications, setApplications] = useState([]);
 
   return (
-    <BrowserRouter>
+    <HashRouter>
       <Routes>
 
-        {/* ========================== LOGIN PAGE ========================== */}
         <Route
           path="/"
           element={
             <div className="container">
               <div className="left-section">
                 <h1 className="bank-title">BlueWave Bank</h1>
-                <p className="bank-subtitle">Secure. Smart. Seamless Banking.</p>
+                <p className="bank-subtitle">
+                  Secure. Smart. Seamless Banking.
+                </p>
               </div>
 
               <div className="right-section">
@@ -72,7 +67,6 @@ export default function App() {
           }
         />
 
-        {/* ========================== ADMIN ========================== */}
         <Route
           path="/admin"
           element={
@@ -80,14 +74,13 @@ export default function App() {
               <AdminDashboard
                 loans={loans}
                 setLoans={setLoans}
-                applications={applications}         // ✅ FIXED
-                setApplications={setApplications}   // ✅ FIXED
+                applications={applications}
+                setApplications={setApplications}
               />
             </ProtectedRoute>
           }
         />
 
-        {/* ========================== LENDER ========================== */}
         <Route
           path="/lender"
           element={
@@ -96,14 +89,13 @@ export default function App() {
                 lenderName="John Doe"
                 loans={loans}
                 setLoans={setLoans}
-                applications={applications}         // shared
-                setApplications={setApplications}   // shared
+                applications={applications}
+                setApplications={setApplications}
               />
             </ProtectedRoute>
           }
         />
 
-        {/* ========================== BORROWER ========================== */}
         <Route
           path="/borrower"
           element={
@@ -111,15 +103,14 @@ export default function App() {
               <BorrowerDashboard
                 loans={loans}
                 setLoans={setLoans}
-                borrowerName="Borrower1"            // you can make this dynamic later
-                applications={applications}         // shared
-                setApplications={setApplications}   // shared
+                borrowerName="Borrower1"
+                applications={applications}
+                setApplications={setApplications}
               />
             </ProtectedRoute>
           }
         />
 
-        {/* ========================== ANALYST ========================== */}
         <Route
           path="/analyst"
           element={
@@ -129,10 +120,8 @@ export default function App() {
           }
         />
 
-        {/* ========================== FALLBACK ========================== */}
         <Route path="/not-authorized" element={<NotAuthorized />} />
-
       </Routes>
-    </BrowserRouter>
+    </HashRouter>
   );
 }
